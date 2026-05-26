@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience royal luxury at Britain\'s finest castle rentals for 2026. From medieval fortresses to stately manor houses, discover enchanting stays fit for kings.',
     date: '2026-04-15',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1526816229784-65d5d54ac8bc?w=1200&q=80',
+    image: '/images/blog/the-country-castle-company.png',
     readTime: '7 min read',
   },
   {
@@ -24,7 +24,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover enchanting pet-friendly castle holidays across the UK where you and your dog can stay in historic fortresses. Book your royal retreat for 2026 today.',
     date: '2026-04-15',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1585231474241-c8340c2b2c65?w=1200&q=80',
+    image: '/images/blog/what-castles-allow-dogs.png',
     readTime: '6 min read',
   },
   {
@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience luxury at historic Ruthin Castle with exclusive 2026 spa deals from just £199. Book your Welsh castle break with premium treatments and dining.',
     date: '2026-04-10',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80',
+    image: '/images/blog/ruthin-castle-spa-deals.png',
     readTime: '8 min read',
   },
   {
@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience luxury at Colliston Castle with our comprehensive 2026 rental guide. Discover rates, amenities, and booking tips for your royal Scottish getaway.',
     date: '2026-04-09',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/colliston-castle.png',
     readTime: '6 min read',
   },
   {
@@ -51,7 +51,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience luxury at Orchardleigh Castle, Somerset\'s premier rental venue for 2026. Book your royal retreat in this stunning Grade II listed castle today.',
     date: '2026-04-04',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1544939514-aa98d908bc47?w=1200&q=80',
+    image: '/images/blog/orchardleigh-castle.png',
     readTime: '6 min read',
   },
   {
@@ -60,7 +60,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience medieval luxury at Warwickshire\'s secret castle folly. Book your enchanting stay in this historic gem for 2026 and live like royalty in the English countryside.',
     date: '2026-04-04',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/castle-folly-warwickshire.png',
     readTime: '7 min read',
   },
   {
@@ -69,7 +69,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover the key differences between châteaux and castles for your 2026 UK rental holiday. Our comprehensive guide helps you choose the perfect historic venue.',
     date: '2026-04-03',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1512424113276-fa9f6a112384?w=1200&q=80',
+    image: '/images/blog/what-is-a-chateau-vs-castle.png',
     readTime: '7 min read',
   },
   {
@@ -78,7 +78,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Escape to historic Hazelwood Castle in Yorkshire for 2026. Discover luxury accommodation, stunning grounds, and medieval charm in this complete rental guide.',
     date: '2026-03-31',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80',
+    image: '/images/blog/where-is-hazel-wood-castle.png',
     readTime: '6 min read',
   },
   {
@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover where to rent Anne Boleyn\'s historic castles in 2026. Experience Tudor luxury at Hever Castle and other royal residences across England.',
     date: '2026-03-28',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1553434320-e9f5757140b1?w=1200&q=80',
+    image: '/images/blog/which-castle-did-anne-boleyn-live-in.png',
     readTime: '8 min read',
   },
   {
@@ -96,7 +96,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience the ultimate luxury weekend break by hiring your own castle in 2026. From Scottish highlands to Welsh valleys, live like royalty in Britain\'s finest.',
     date: '2026-03-28',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/hire-a-castle-for-a-weekend.png',
     readTime: '8 min read',
   },
   {
@@ -105,7 +105,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover Britain\'s finest castle rentals for 2026. From Scottish highlands to Welsh valleys, experience luxury accommodation in historic castles perfect for holidays.',
     date: '2026-03-27',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/castle-rental-uk.png',
     readTime: '6 min read',
   },
   {
@@ -114,7 +114,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience medieval grandeur at Hazlewood Castle rentals in 2026. Book luxury accommodation in this historic Yorkshire fortress for unforgettable stays.',
     date: '2026-03-25',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1585231474241-c8340c2b2c65?w=1200&q=80',
+    image: '/images/blog/hazlewood-castle.png',
     readTime: '6 min read',
   },
   {
@@ -123,7 +123,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover the cost of renting a UK castle in 2026. From Scottish highlands to Welsh fortresses, explore pricing for weddings, holidays & events in Britain.',
     date: '2026-03-24',
     category: 'Planning',
-    image: 'https://images.unsplash.com/photo-1544939514-aa98d908bc47?w=1200&q=80',
+    image: '/images/blog/how-much-does-it-cost-to-rent-a-castle-in-the-uk.png',
     readTime: '8 min read',
   },
   {
@@ -132,7 +132,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Plan an unforgettable royal hen party at stunning UK castle venues in 2026. Discover luxury accommodations, activities, and regal experiences for your celebration.',
     date: '2026-03-24',
     category: 'Weddings',
-    image: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=1200&q=80',
+    image: '/images/blog/castle-hen-party-ideas-and-venues-uk.png',
     readTime: '8 min read',
   },
   {
@@ -141,7 +141,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover magical pet-friendly castle holidays in Wales for 2026. Bring your furry friends to stunning historic properties with dog-friendly facilities and grounds.',
     date: '2026-03-24',
     category: 'Regions',
-    image: 'https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?w=1200&q=80',
+    image: '/images/blog/pet-friendly-castle-holidays-wales.png',
     readTime: '6 min read',
   },
   {
@@ -150,7 +150,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience ultimate luxury at England\'s finest castle rentals featuring hot tubs for 2026. Discover historic grandeur with modern amenities for unforgettable stays.',
     date: '2026-03-23',
     category: 'Regions',
-    image: 'https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?w=1200&q=80',
+    image: '/images/blog/luxury-castle-stays-with-hot-tub-england.png',
     readTime: '8 min read',
   },
   {
@@ -159,7 +159,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover enchanting castle rentals in the Lake District for 2026. From medieval fortresses to luxury manor houses, find your perfect royal retreat amongst stunning fells.',
     date: '2026-03-23',
     category: 'Regions',
-    image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80',
+    image: '/images/blog/castle-accommodation-lake-district.png',
     readTime: '8 min read',
   },
   {
@@ -168,7 +168,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover Scotland\'s most enchanting castle wedding venues for 2026. From Highland fortresses to Lowland manor houses, find your perfect fairytale setting.',
     date: '2026-03-23',
     category: 'Weddings',
-    image: 'https://images.unsplash.com/photo-1544939514-aa98d908bc47?w=1200&q=80',
+    image: '/images/blog/best-castles-to-rent-in-scotland-for-weddings.png',
     readTime: '7 min read',
   },
   {
@@ -177,7 +177,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover Britain\'s most exclusive castle hire venues for 2026. From medieval fortresses to stately homes, find the perfect royal setting for your luxury event.',
     date: '2026-03-22',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/castles-to-hire-uk.png',
     readTime: '7 min read',
   },
   {
@@ -186,7 +186,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover the UK\'s top castle rentals for unforgettable stag do\'s in 2026. From Scottish highlands to Welsh fortresses - find your perfect venue today.',
     date: '2026-03-21',
     category: 'Activities',
-    image: 'https://images.unsplash.com/photo-1449452198679-05c7fd30f416?w=1200&q=80',
+    image: '/images/blog/castle-stag-do-uk-near-me.png',
     readTime: '7 min read',
   },
   {
@@ -195,7 +195,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover the real costs of staying at Hever Castle in 2026. From room rates to hidden fees, we break down exactly what you\'ll pay for this luxury experience.',
     date: '2026-03-21',
     category: 'Planning',
-    image: 'https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?w=1200&q=80',
+    image: '/images/blog/hever-castle-accommodation-prices.png',
     readTime: '7 min read',
   },
   {
@@ -204,7 +204,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Plan your dream 2026 castle wedding in the UK. Discover stunning venues, costs, catering options, and expert tips for an unforgettable fairytale celebration.',
     date: '2026-03-21',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=1200&q=80',
+    image: '/images/blog/can-you-get-married-in-a-castle-in-the-uk.png',
     readTime: '6 min read',
   },
   {
@@ -213,7 +213,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience luxury castle living near Bath in 2026. Book your royal getaway in an authentic fairytale castle with period features, stunning grounds & modern amenities.',
     date: '2026-03-20',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=1200&q=80',
+    image: '/images/blog/castle-in-bath-uk.png',
     readTime: '7 min read',
   },
   {
@@ -222,7 +222,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Planning a castle visit with your furry friend? Discover Warwick Castle\'s 2026 pet policy, dog-friendly areas, and essential tips for visiting this historic attraction with dogs.',
     date: '2026-03-20',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=1200&q=80',
+    image: '/images/blog/can-you-take-dogs-into-warwick-castle.png',
     readTime: '7 min read',
   },
   {
@@ -231,7 +231,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience luxury at Bovey Castle with our ultimate 2026 Devon spa break guide. Discover championship golf, world-class treatments, and stunning moorland views.',
     date: '2026-03-20',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1512424113276-fa9f6a112384?w=1200&q=80',
+    image: '/images/blog/bovey-castle-spa-break.png',
     readTime: '6 min read',
   },
   {
@@ -240,7 +240,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover enchanting dog-friendly castle rentals across the UK for 2026. From Scottish highlands to English countryside - find the perfect pawsome getaway for you and your furry friend.',
     date: '2026-03-19',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?w=1200&q=80',
+    image: '/images/blog/dog-friendly-castles-near-me.png',
     readTime: '7 min read',
   },
   {
@@ -249,7 +249,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover luxury at Sherwood Castle with Liv Retreats. Read genuine 2026 guest reviews of this stunning UK castle rental and plan your perfect retreat.',
     date: '2026-03-19',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1449452198679-05c7fd30f416?w=1200&q=80',
+    image: '/images/blog/sherwood-castle-by-liv-retreats-reviews.png',
     readTime: '7 min read',
   },
   {
@@ -258,7 +258,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover enchanting castle Airbnbs across the UK for 2026. From Scottish highlands to Welsh valleys, find your perfect royal retreat with towers, moats & history.',
     date: '2026-03-19',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=1200&q=80',
+    image: '/images/blog/castle-airbnb-uk.png',
     readTime: '7 min read',
   },
   {
@@ -267,7 +267,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover Britain\'s finest 5-star Scottish castle hotels for 2026. Experience luxury accommodation in historic fortresses with world-class amenities and service.',
     date: '2026-03-18',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80',
+    image: '/images/blog/scottish-castle-hotels-5-star.png',
     readTime: '7 min read',
   },
   {
@@ -276,7 +276,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience royal luxury at Dalhousie Castle, Scotland\'s most prestigious castle hotel. Book your regal getaway in this historic 13th-century fortress.',
     date: '2026-03-18',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1585231474241-c8340c2b2c65?w=1200&q=80',
+    image: '/images/blog/dalhousie-castle.png',
     readTime: '6 min read',
   },
   {
@@ -285,7 +285,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Experience the ultimate luxury with our 2026 guide to castle holidays across the UK. Discover magnificent properties, royal treatments, and unforgettable stays.',
     date: '2026-03-18',
     category: 'Luxury',
-    image: 'https://images.unsplash.com/photo-1449452198679-05c7fd30f416?w=1200&q=80',
+    image: '/images/blog/luxury-castle-holiday-uk.png',
     readTime: '7 min read',
   },
   {
@@ -295,7 +295,7 @@ export const blogPosts: BlogPost[] = [
       'Discover the most stunning Scottish castles available to rent in 2026. From Highland fortresses to coastal tower houses, find your perfect castle stay with our curated guide to Scotland\'s finest rental castles.',
     date: '2026-03-15',
     category: 'Regional',
-    image: 'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=800&q=80',
+    image: '/images/blog/best-castles-to-rent-in-scotland-2026.png',
     readTime: '8 min read',
   },
   {
@@ -305,7 +305,7 @@ export const blogPosts: BlogPost[] = [
       'Everything you need to know about planning the perfect castle wedding. From choosing the right venue and budgeting to guest logistics and seasonal considerations, this comprehensive guide covers every detail.',
     date: '2026-03-12',
     category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1512424113276-fa9f6a112384?w=800&q=80',
+    image: '/images/blog/how-to-plan-a-castle-wedding-uk.png',
     readTime: '12 min read',
   },
   {
@@ -315,7 +315,7 @@ export const blogPosts: BlogPost[] = [
       'You don\'t need a king\'s ransom to sleep like royalty. We\'ve found ten incredible castle stays across the UK where you can enjoy turrets, grand halls and historic charm for under £200 per night.',
     date: '2026-03-08',
     category: 'Budget',
-    image: 'https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?w=800&q=80',
+    image: '/images/blog/budget-friendly-castle-stays-under-200.png',
     readTime: '7 min read',
   },
   {
@@ -325,7 +325,7 @@ export const blogPosts: BlogPost[] = [
       'Bring your four-legged friend along for a royal adventure. Our guide to the best pet-friendly castles in the UK covers everything from dog-friendly grounds to castles with dedicated pet amenities.',
     date: '2026-03-05',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1571504211935-1c936b327411?w=800&q=80',
+    image: '/images/blog/pet-friendly-castle-rentals-uk.png',
     readTime: '6 min read',
   },
   {
@@ -335,7 +335,7 @@ export const blogPosts: BlogPost[] = [
       'Planning a hen party that\'s truly unforgettable? A castle is the ultimate venue. Explore our top picks for hen-friendly castles, plus creative activity ideas from medieval banquets to spa days.',
     date: '2026-03-01',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1464808322410-1a934aab61e5?w=800&q=80',
+    image: '/images/blog/castle-hen-party-ideas.png',
     readTime: '9 min read',
   },
   {
@@ -345,7 +345,7 @@ export const blogPosts: BlogPost[] = [
       'Escape the everyday with a romantic castle break. From candlelit dinners in medieval halls to four-poster beds with countryside views, discover the most romantic castle stays across England.',
     date: '2026-02-25',
     category: 'Regional',
-    image: 'https://images.unsplash.com/photo-1526816229784-65d5d54ac8bc?w=800&q=80',
+    image: '/images/blog/romantic-castle-breaks-couples-england.png',
     readTime: '7 min read',
   },
   {
@@ -355,7 +355,7 @@ export const blogPosts: BlogPost[] = [
       'Combine historic grandeur with modern luxury. Our pick of the finest UK castles featuring hot tubs, from Scottish Highlands retreats to Welsh countryside estates where you can soak under the stars.',
     date: '2026-02-20',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80',
+    image: '/images/blog/best-castles-with-hot-tubs-uk.png',
     readTime: '6 min read',
   },
   {
@@ -365,7 +365,7 @@ export const blogPosts: BlogPost[] = [
       'Make this Christmas truly magical with a festive castle stay. From roaring log fires and decorated great halls to carol concerts and Christmas feasts, these castles offer the ultimate seasonal experience.',
     date: '2026-02-15',
     category: 'Seasonal',
-    image: 'https://images.unsplash.com/photo-1553434320-e9f5757140b1?w=800&q=80',
+    image: '/images/blog/christmas-at-a-castle-festive-stays.png',
     readTime: '8 min read',
   },
   {
@@ -375,7 +375,7 @@ export const blogPosts: BlogPost[] = [
       'Wales is home to more castles per square mile than anywhere else in the world. Learn how to find, book and enjoy the perfect Welsh castle rental with our complete guide to castle stays in Wales.',
     date: '2026-02-10',
     category: 'Regional',
-    image: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=800&q=80',
+    image: '/images/blog/how-to-rent-a-castle-in-wales.png',
     readTime: '10 min read',
   },
   {
@@ -385,7 +385,7 @@ export const blogPosts: BlogPost[] = [
       'Turn family holidays into epic adventures. Discover castles with spacious grounds, games rooms, and activities that will keep children entertained while parents enjoy the historic splendour.',
     date: '2026-02-05',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1580677616212-2fa929e9c2cd?w=800&q=80',
+    image: '/images/blog/family-castle-holidays-kid-friendly.png',
     readTime: '8 min read',
   },
   {
@@ -395,7 +395,7 @@ export const blogPosts: BlogPost[] = [
       'Think a castle stay is out of reach? Think again. We compare castle rentals to traditional hotels on price, experience, space and uniqueness — and explain why castles offer far better value.',
     date: '2026-02-01',
     category: 'Tips',
-    image: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80',
+    image: '/images/blog/castle-vs-hotel-why-stay-in-a-castle.png',
     readTime: '5 min read',
   },
   {
@@ -405,7 +405,7 @@ export const blogPosts: BlogPost[] = [
       'Scotland\'s castles offer some of the most breathtaking wedding venues in the world. From intimate tower houses to grand baronial estates, explore our pick of the best Scottish castle wedding venues.',
     date: '2026-01-28',
     category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1553434320-e9f5757140b1?w=800&q=80',
+    image: '/images/blog/best-castle-wedding-venues-scotland.png',
     readTime: '10 min read',
   },
   {
@@ -415,7 +415,7 @@ export const blogPosts: BlogPost[] = [
       'Heading to a castle for the first time? Don\'t forget the essentials. Our packing list covers everything from warm layers for draughty corridors to torches for midnight explorations.',
     date: '2026-01-22',
     category: 'Tips',
-    image: 'https://images.unsplash.com/photo-1580677616212-2fa929e9c2cd?w=800&q=80',
+    image: '/images/blog/ultimate-castle-stay-packing-list.png',
     readTime: '4 min read',
   },
   {
@@ -425,7 +425,7 @@ export const blogPosts: BlogPost[] = [
       'From aristocratic grand tours to modern Airbnb listings, the story of castle tourism in Britain spans centuries. Explore how these ancient fortresses became some of the country\'s most sought-after holiday destinations.',
     date: '2026-01-18',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1553434320-e9f5757140b1?w=800&q=80',
+    image: '/images/blog/history-of-castle-tourism-britain.png',
     readTime: '11 min read',
   },
   {
@@ -435,7 +435,7 @@ export const blogPosts: BlogPost[] = [
       'Castle stays don\'t have to break the bank. We\'ve compiled the most affordable castle rentals across England, Scotland, Wales and Northern Ireland so you can live like royalty on a budget.',
     date: '2026-01-14',
     category: 'Budget',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80',
+    image: '/images/blog/cheapest-castles-to-rent-uk-2026.png',
     readTime: '7 min read',
   },
   {
@@ -445,7 +445,7 @@ export const blogPosts: BlogPost[] = [
       'Start the new year in truly grand fashion. From Hogmanay in Scotland to black-tie dinners in English country castles, discover the best castle venues for an unforgettable New Year\'s Eve celebration.',
     date: '2026-01-10',
     category: 'Seasonal',
-    image: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800&q=80',
+    image: '/images/blog/new-years-eve-castle-celebrations.png',
     readTime: '6 min read',
   },
   {
@@ -455,7 +455,7 @@ export const blogPosts: BlogPost[] = [
       'Planning a getaway for a big group? Castles are perfect for large parties with their sprawling grounds and multiple bedrooms. Here are our top picks for castle rentals that comfortably sleep 20 or more.',
     date: '2026-01-06',
     category: 'Guides',
-    image: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=800&q=80',
+    image: '/images/blog/castle-stays-for-large-groups.png',
     readTime: '7 min read',
   },
   {
@@ -465,7 +465,7 @@ export const blogPosts: BlogPost[] = [
       'Make the most of a summer castle stay with our guide to outdoor activities. From archery and falconry to wild swimming and highland walks, these castles offer adventures beyond the four walls.',
     date: '2026-01-02',
     category: 'Seasonal',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80',
+    image: '/images/blog/summer-castle-stays-outdoor-activities.png',
     readTime: '8 min read',
   },
 ];
