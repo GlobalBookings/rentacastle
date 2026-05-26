@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Castle Wedding vs Hotel Wedding: Which Is Right for You?';
+const description = 'Comparing castle weddings and hotel weddings in the UK. Costs, capacity, atmosphere, logistics, and pros and cons to help you choose your perfect venue.';
+const breadcrumbItems = [{ label: 'Castle Wedding vs Hotel Wedding' }];
+
+const comparisons = [
+  { factor: 'Atmosphere', castle: 'Grand halls, dramatic architecture, centuries of history, romantic turrets and gardens', hotel: 'Elegant ballrooms, modern decor, polished and predictable ambience' },
+  { factor: 'Average Cost', castle: '£5,000–£25,000+ for exclusive use', hotel: '£3,000–£15,000 for a wedding package' },
+  { factor: 'Capacity', castle: '20–200+ guests (varies hugely by property)', hotel: '50–500+ guests with flexible room configurations' },
+  { factor: 'Accommodation', castle: 'Typically 10–30 bedrooms on site; guests stay where the wedding happens', hotel: '50–200+ rooms; easy for guests to book their own' },
+  { factor: 'Catering', castle: 'Often external caterers or castle-approved list; bespoke menus', hotel: 'In-house catering team; set menu packages with tastings' },
+  { factor: 'Exclusivity', castle: 'Usually exclusive-use — the entire property is yours', hotel: 'Shared with other hotel guests unless you book exclusive-use' },
+  { factor: 'Photo Opportunities', castle: 'Towers, drawbridges, walled gardens, sweeping grounds, loch views', hotel: 'Manicured gardens, lobby, feature staircase' },
+  { factor: 'Logistics', castle: 'Rural locations may require transport planning; limited parking', hotel: 'Usually well-connected with on-site parking' },
+  { factor: 'Weather Contingency', castle: 'Many have grand halls and covered areas; grounds may be weather-dependent', hotel: 'Fully indoor options as standard' },
+  { factor: 'Personalisation', castle: 'Highly flexible — you shape the day around the space', hotel: 'Package-based; less room for unconventional setups' },
+];
+
+const faqs = [
+  { q: 'Are castle weddings more expensive than hotel weddings?', a: 'Not always. While headline costs for exclusive-use castles can be higher, when you factor in accommodation, grounds, and the unique atmosphere, castles often offer better value per head — especially for larger groups who can split the cost.' },
+  { q: 'Can I have a legal ceremony in a castle?', a: 'Many UK castles hold wedding licences. Always verify with the specific castle before booking, as some may only host receptions while the legal ceremony happens at a local registry office.' },
+  { q: 'What about accessibility at castles?', a: 'This varies significantly. Some castles have excellent accessibility with ground-floor rooms and accessible facilities, while others have steep spiral staircases and uneven floors. Always discuss requirements directly with the venue.' },
+  { q: 'Do hotel weddings include a wedding coordinator?', a: 'Most hotels include a dedicated wedding coordinator as part of their package. Castles may or may not — some offer full coordination, while others provide the venue only and you arrange your own coordinator.' },
+];
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map(f => ({
+    '@type': 'Question',
+    'name': f.q,
+    'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
+  })),
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={schema} />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="comparison-page">
+    <div class="container container--narrow">
+      <div class="comparison-header">
+        <span class="comparison-badge">Comparison Guide</span>
+        <h1>Castle Wedding vs Hotel Wedding</h1>
+        <p>Dreaming of a fairytale wedding in a castle, or prefer the polished ease of a hotel? Here's an honest, side-by-side comparison to help you decide.</p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th class="castle-col">Castle Wedding</th>
+              <th class="hotel-col">Hotel Wedding</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisons.map(row => (
+              <tr>
+                <td class="factor-cell"><strong>{row.factor}</strong></td>
+                <td>{row.castle}</td>
+                <td>{row.hotel}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="comparison-verdict">
+        <h2>Our Verdict</h2>
+        <p><strong>Choose a castle wedding if</strong> you want an utterly unique, immersive experience where the venue itself becomes the star. Castle weddings are perfect for couples who value atmosphere, exclusivity, and photo opportunities over convenience.</p>
+        <p><strong>Choose a hotel wedding if</strong> you want a streamlined, package-based experience with minimal logistics to manage. Hotels excel at accommodating large guest lists and providing all-in-one convenience.</p>
+        <p>Of course, many couples find the middle ground — a castle that offers full wedding coordination, or a historic hotel with castle-like grandeur.</p>
+        <div class="verdict-cta">
+          <a href="/castle-types/wedding-castles/" class="btn btn-gold">Browse Wedding Castles</a>
+          <a href="/guides/castle-wedding-guide/" class="btn btn-outline-dark">Read Our Wedding Guide</a>
+        </div>
+      </div>
+
+      <div class="comparison-faq">
+        <h2>Frequently Asked Questions</h2>
+        {faqs.map(faq => (
+          <details class="faq-item">
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .comparison-page {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+  }
+
+  .comparison-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .comparison-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-md);
+  }
+
+  .comparison-header h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .comparison-header p {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .comparison-table-wrap {
+    overflow-x: auto;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-bg-alt);
+    vertical-align: top;
+  }
+
+  .comparison-table th {
+    font-weight: 600;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--color-bg-alt);
+    color: var(--color-primary);
+  }
+
+  .castle-col {
+    color: var(--color-accent) !important;
+  }
+
+  .factor-cell {
+    white-space: nowrap;
+    color: var(--color-primary);
+  }
+
+  .comparison-table tbody tr:hover {
+    background: var(--color-bg-alt);
+  }
+
+  .comparison-verdict {
+    background: var(--color-bg-alt);
+    padding: var(--space-3xl);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-3xl);
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .comparison-verdict h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .comparison-verdict p {
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+
+  .verdict-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    padding: 0.85rem 1.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: 2px solid var(--color-accent);
+    text-decoration: none;
+    transition: all var(--transition-base);
+  }
+
+  .btn-gold:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    color: var(--color-primary);
+  }
+
+  .btn-outline-dark {
+    padding: 0.85rem 1.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    text-decoration: none;
+    transition: all var(--transition-base);
+  }
+
+  .btn-outline-dark:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .comparison-faq h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-bg-alt);
+    padding: var(--space-lg) 0;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-primary);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+    transition: transform var(--transition-fast);
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: var(--space-md);
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .comparison-verdict {
+      padding: var(--space-xl);
+    }
+
+    .verdict-cta {
+      flex-direction: column;
+    }
+
+    .verdict-cta a {
+      text-align: center;
+    }
+  }
+</style>

@@ -27,6 +27,24 @@ const relatedPosts = blogPosts.slice(0, 4);
 ---
 
 <BaseLayout title={`${subRegion.name} Castle Rentals - Castles to Rent in the ${subRegion.name} | RentACastle`} description={`Browse castle rentals in the ${subRegion.name}. ${regionCastles.length} stunning castles available to rent, from tower houses to grand estates. ${subRegion.description}`}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Castle Rentals in the ${subRegion.name}`,
+    description: subRegion.description,
+    numberOfItems: regionCastles.length,
+    itemListElement: regionCastles.slice(0, 20).map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristAttraction',
+        name: c.name,
+        description: c.description,
+        url: `https://rentacastle.uk/castles/${c.slug}`,
+        address: { '@type': 'PostalAddress', addressRegion: c.region, addressCountry: 'GB' },
+      },
+    })),
+  })} />
   <div class="container">
     <Breadcrumbs items={[
       { label: 'Regions', href: '/regions' },

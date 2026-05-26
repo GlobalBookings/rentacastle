@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Share Your Castle Stay';
+const description = 'Tell us about your castle rental experience. Share your review and help other travellers discover the best castles in the UK.';
+const breadcrumbItems = [{ label: 'Share Your Stay' }];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="review-page">
+    <div class="container container--narrow">
+      <div class="review-header">
+        <div class="review-gold-line"></div>
+        <h1>Share Your Castle Stay</h1>
+        <p>Had an unforgettable castle experience? We'd love to hear about it. Your review helps fellow travellers find their perfect castle.</p>
+      </div>
+
+      <form class="review-form" action="https://formspree.io/f/xwpkqzal" method="POST">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="jane@example.com" />
+          <span class="form-hint">Not published. Used only if we need to follow up.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="castle">Castle Name</label>
+          <input type="text" id="castle" name="castle" required placeholder="e.g. Eilean Donan Castle" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dates">When Did You Visit?</label>
+            <input type="text" id="dates" name="dates" placeholder="e.g. March 2026" />
+          </div>
+          <div class="form-group">
+            <label for="nights">How Many Nights?</label>
+            <input type="number" id="nights" name="nights" min="1" max="30" placeholder="3" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="occasion">What Was the Occasion?</label>
+          <select id="occasion" name="occasion">
+            <option value="">Select...</option>
+            <option value="Holiday">Holiday / Getaway</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Birthday">Birthday Celebration</option>
+            <option value="Family Reunion">Family Reunion</option>
+            <option value="Corporate">Corporate Retreat</option>
+            <option value="Romantic Break">Romantic Break</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-rating" id="star-rating">
+            {[1,2,3,4,5].map(n => (
+              <button type="button" class="star-btn" data-rating={n} aria-label={`${n} star${n > 1 ? 's' : ''}`}>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </button>
+            ))}
+            <input type="hidden" name="rating" id="rating-value" value="" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="highlights">What Were the Highlights?</label>
+          <textarea id="highlights" name="highlights" rows="4" placeholder="The views from the tower room were breathtaking..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="tips">Any Tips for Future Guests?</label>
+          <textarea id="tips" name="tips" rows="3" placeholder="Pack warm socks — the stone floors get cold at night!"></textarea>
+        </div>
+
+        <div class="form-group form-group--checkbox">
+          <label>
+            <input type="checkbox" name="consent" required />
+            I agree that my review may be published on RentACastle. <a href="/privacy/">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" class="review-submit">Submit Your Review</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .review-page {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+  }
+
+  .review-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .review-gold-line {
+    width: 50px;
+    height: 1px;
+    background: var(--color-accent);
+    margin: 0 auto 1.5rem;
+  }
+
+  .review-header h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .review-header p {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .review-form {
+    background: var(--color-white);
+    padding: var(--space-3xl);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-group {
+    margin-bottom: var(--space-xl);
+  }
+
+  .form-group label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="number"],
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: var(--text-base);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color var(--transition-fast);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .form-hint {
+    font-size: var(--text-xs);
+    color: var(--color-text-light);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .star-rating {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .star-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.2);
+    transition: color var(--transition-fast);
+    padding: 0.1rem;
+  }
+
+  .star-btn.active svg,
+  .star-btn.hover svg {
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .form-group--checkbox label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .form-group--checkbox input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-accent);
+  }
+
+  .form-group--checkbox a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .review-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: 2px solid var(--color-accent);
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .review-submit:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+  }
+
+  @media (max-width: 768px) {
+    .review-form {
+      padding: var(--space-xl);
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    var stars = document.querySelectorAll('.star-btn');
+    var ratingInput = document.getElementById('rating-value');
+    var currentRating = 0;
+
+    stars.forEach(function(star) {
+      star.addEventListener('click', function() {
+        currentRating = parseInt(this.dataset.rating);
+        ratingInput.value = currentRating;
+        updateStars(currentRating);
+      });
+      star.addEventListener('mouseenter', function() {
+        updateStars(parseInt(this.dataset.rating), true);
+      });
+    });
+
+    document.getElementById('star-rating').addEventListener('mouseleave', function() {
+      updateStars(currentRating);
+    });
+
+    function updateStars(rating, isHover) {
+      stars.forEach(function(s) {
+        var val = parseInt(s.dataset.rating);
+        s.classList.remove('active', 'hover');
+        if (val <= rating) {
+          s.classList.add(isHover ? 'hover' : 'active');
+        }
+      });
+    }
+  })();
+</script>

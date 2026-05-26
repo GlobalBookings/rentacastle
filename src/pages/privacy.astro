@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Privacy Policy';
+const description = 'Privacy policy for RentACastle. How we collect, use, and protect your personal information.';
+const breadcrumbItems = [{ label: 'Privacy Policy' }];
+const lastUpdated = '26 May 2026';
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="legal-page">
+    <div class="container container--narrow">
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated: {lastUpdated}</p>
+
+      <div class="legal-content">
+        <h2>1. Who We Are</h2>
+        <p>RentACastle (<a href="https://rentacastle.uk">rentacastle.uk</a>) is a castle rental directory connecting visitors with castle accommodation across the United Kingdom. This privacy policy explains how we collect, use, and protect your personal information when you use our website.</p>
+
+        <h2>2. Information We Collect</h2>
+        <h3>Automatically Collected</h3>
+        <ul>
+          <li><strong>Analytics data</strong> — We use Google Analytics 4 (GA4, property ID: G-17XC2TGN5Q) to collect anonymised usage data including pages visited, time on site, device type, and approximate location. GA4 does not collect personally identifiable information by default.</li>
+          <li><strong>Cookies</strong> — See Section 5 below for full cookie details.</li>
+        </ul>
+
+        <h3>Voluntarily Provided</h3>
+        <ul>
+          <li><strong>Newsletter signup</strong> — If you subscribe to our newsletter, we collect your email address. This is processed by Mailchimp (The Rocket Science Group LLC).</li>
+          <li><strong>Guest reviews</strong> — If you submit a castle stay review via our form, we collect the information you provide (name, email, review content). This is processed by Formspree.</li>
+          <li><strong>Contact forms</strong> — Any information you voluntarily submit through contact or partner forms.</li>
+        </ul>
+
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+          <li>To understand how visitors use our site and improve our content</li>
+          <li>To send newsletter updates (only with your explicit consent)</li>
+          <li>To display submitted guest reviews</li>
+          <li>To respond to enquiries</li>
+        </ul>
+
+        <h2>4. Affiliate Links & Third Parties</h2>
+        <p>RentACastle contains affiliate links to booking platforms and travel services. When you click these links, the third-party site may set its own cookies. We may earn a commission from qualifying bookings at no additional cost to you. Third-party services include:</p>
+        <ul>
+          <li>Booking platforms (Airbnb, Sykes Cottages, Historic UK, etc.)</li>
+          <li>Google Analytics 4 (analytics)</li>
+          <li>Mailchimp (email marketing)</li>
+          <li>Formspree (form processing)</li>
+        </ul>
+
+        <h2>5. Cookies</h2>
+        <p>We use the following categories of cookies:</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Category</th><th>Purpose</th><th>Examples</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Essential</td><td>Required for the site to function (cookie consent preferences)</td><td>rc_cookie_consent</td></tr>
+            <tr><td>Analytics</td><td>Help us understand how visitors use the site</td><td>_ga, _ga_*</td></tr>
+          </tbody>
+        </table>
+        <p>You can manage your cookie preferences at any time using the cookie banner or by clearing cookies in your browser settings.</p>
+
+        <h2>6. Your Rights</h2>
+        <p>Under the UK GDPR and Data Protection Act 2018, you have the right to:</p>
+        <ul>
+          <li>Access the personal data we hold about you</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your data</li>
+          <li>Withdraw consent at any time</li>
+          <li>Object to processing of your data</li>
+          <li>Lodge a complaint with the Information Commissioner's Office (ICO)</li>
+        </ul>
+
+        <h2>7. Data Retention</h2>
+        <p>Analytics data is retained for 14 months. Newsletter subscriber data is retained until you unsubscribe. Guest review submissions are retained indefinitely unless you request removal.</p>
+
+        <h2>8. Children's Privacy</h2>
+        <p>Our site is not directed at children under 16. We do not knowingly collect personal information from children.</p>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this policy from time to time. The "Last updated" date at the top of this page will reflect any changes.</p>
+
+        <h2>10. Contact</h2>
+        <p>For privacy-related enquiries, please contact us at <strong>privacy@rentacastle.uk</strong>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+  }
+
+  .legal-page h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .legal-updated {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 2px solid var(--color-accent);
+    display: inline-block;
+  }
+
+  .legal-content h2 {
+    font-size: var(--text-2xl);
+    margin: var(--space-3xl) 0 var(--space-md);
+  }
+
+  .legal-content h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-content h3 {
+    font-size: var(--text-lg);
+    margin: var(--space-xl) 0 var(--space-sm);
+  }
+
+  .legal-content p {
+    color: var(--color-text);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+
+  .legal-content ul {
+    margin: var(--space-sm) 0 var(--space-lg) var(--space-xl);
+    list-style: disc;
+  }
+
+  .legal-content ul li {
+    margin-bottom: var(--space-sm);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .legal-content a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0 var(--space-lg);
+    font-size: var(--text-sm);
+  }
+
+  .legal-table th,
+  .legal-table td {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-bg-alt);
+    text-align: left;
+  }
+
+  .legal-table th {
+    background: var(--color-bg-alt);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .legal-page {
+      padding: var(--space-2xl) 0 var(--space-3xl);
+    }
+  }
+</style>

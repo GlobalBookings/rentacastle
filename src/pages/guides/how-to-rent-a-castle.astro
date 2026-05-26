@@ -12,6 +12,19 @@ const breadcrumbItems = [
 ---
 
 <BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Rent a Castle in the UK',
+    description: 'Complete guide to renting a castle in the UK. Learn how to choose, book, and prepare for your castle stay.',
+    step: [
+      { '@type': 'HowToStep', name: 'Set Your Budget', text: 'Determine how much you want to spend. Castle rentals range from £100 to £5,000+ per night.' },
+      { '@type': 'HowToStep', name: 'Choose Your Region', text: 'Decide between Scotland, England, Wales, or Northern Ireland based on your preferences.' },
+      { '@type': 'HowToStep', name: 'Pick Your Castle Type', text: 'Choose between self-catering, B&B, or full-service castle hotel.' },
+      { '@type': 'HowToStep', name: 'Book Well in Advance', text: 'Popular castles book up 6-12 months ahead for peak seasons.' },
+      { '@type': 'HowToStep', name: 'Prepare for Your Stay', text: 'Pack warm layers, check the castle amenities, and plan activities.' },
+    ],
+  })} />
   <!-- Hero Section -->
   <section class="guide-hero">
     <img

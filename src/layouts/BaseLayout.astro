@@ -1,6 +1,8 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import BackToTop from '../components/BackToTop.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -58,15 +60,8 @@ const resolvedImage = image.startsWith('http') ? image : new URL(image, siteUrl)
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-
-  <!-- Google tag (gtag.js) -->
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-17XC2TGN5Q"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-17XC2TGN5Q');
-  </script>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#1a1423" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -75,5 +70,16 @@ const resolvedImage = image.startsWith('http') ? image : new URL(image, siteUrl)
     <slot />
   </main>
   <Footer />
+  <BackToTop />
+  <CookieConsent />
+
+  <!-- Google tag (gtag.js) — deferred to end of body for performance -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-17XC2TGN5Q"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-17XC2TGN5Q');
+  </script>
 </body>
 </html>

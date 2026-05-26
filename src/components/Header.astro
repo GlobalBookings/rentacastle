@@ -255,6 +255,17 @@ const planFeatured = [
           <div class="nav-item">
             <a href="/partners" class="nav-link">List Your Castle</a>
           </div>
+
+          <!-- Search Button -->
+          <div class="nav-item">
+            <button class="nav-link search-trigger" id="search-trigger" aria-label="Search (Cmd+K)">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10.5L14.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="search-kbd">&#8984;K</span>
+            </button>
+          </div>
         </div>
 
         <!-- Mobile Menu Toggle -->
@@ -276,6 +287,17 @@ const planFeatured = [
   <!-- Backdrop -->
   <div class="nav-backdrop" id="nav-backdrop"></div>
 </header>
+
+<!-- Search Modal -->
+<div class="search-modal" id="search-modal" role="dialog" aria-label="Site search" aria-hidden="true">
+  <div class="search-modal__backdrop" id="search-modal-backdrop"></div>
+  <div class="search-modal__container">
+    <div id="search-ui"></div>
+    <button class="search-modal__close" id="search-close" aria-label="Close search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
 
 <style>
   /* ========================================
@@ -548,6 +570,83 @@ const planFeatured = [
   }
 
   /* ========================================
+     Search Trigger
+     ======================================== */
+  .search-trigger {
+    gap: 0.5rem;
+  }
+
+  .search-kbd {
+    font-size: 0.6rem;
+    font-weight: 500;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    color: var(--color-text-light);
+    opacity: 0.7;
+  }
+
+  /* ========================================
+     Search Modal
+     ======================================== */
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 15vh;
+  }
+
+  .search-modal.active {
+    display: flex;
+  }
+
+  .search-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .search-modal__container {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 600px;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background var(--transition-fast);
+    z-index: 2;
+  }
+
+  .search-modal__close:hover {
+    background: var(--color-bg-alt);
+  }
+
+  /* ========================================
      Backdrop
      ======================================== */
   .nav-backdrop {
@@ -783,6 +882,69 @@ const planFeatured = [
         });
         backdrop.classList.remove('active');
         activePanel = null;
+      }
+    });
+
+    // Search modal
+    const searchModal = document.getElementById('search-modal');
+    const searchTrigger = document.getElementById('search-trigger');
+    const searchClose = document.getElementById('search-close');
+    const searchBackdrop = document.getElementById('search-modal-backdrop');
+    let pagefindLoaded = false;
+
+    function openSearch() {
+      searchModal.classList.add('active');
+      searchModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (!pagefindLoaded) {
+        pagefindLoaded = true;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/pagefind/pagefind-ui.css';
+        document.head.appendChild(link);
+        const script = document.createElement('script');
+        script.src = '/pagefind/pagefind-ui.js';
+        script.onload = function() {
+          new PagefindUI({
+            element: '#search-ui',
+            showSubResults: true,
+            showImages: false,
+          });
+          setTimeout(() => {
+            const input = document.querySelector('#search-ui input');
+            if (input) input.focus();
+          }, 100);
+        };
+        document.head.appendChild(script);
+      } else {
+        setTimeout(() => {
+          const input = document.querySelector('#search-ui input');
+          if (input) input.focus();
+        }, 50);
+      }
+    }
+
+    function closeSearch() {
+      searchModal.classList.remove('active');
+      searchModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    searchTrigger.addEventListener('click', openSearch);
+    searchClose.addEventListener('click', closeSearch);
+    searchBackdrop.addEventListener('click', closeSearch);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (searchModal.classList.contains('active')) {
+          closeSearch();
+        } else {
+          openSearch();
+        }
+      }
+      if (e.key === 'Escape' && searchModal.classList.contains('active')) {
+        closeSearch();
       }
     });
   });

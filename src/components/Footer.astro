@@ -1,4 +1,6 @@
 ---
+import NewsletterSignup from './NewsletterSignup.astro';
+
 const currentYear = new Date().getFullYear();
 
 const exploreLinks = [
@@ -15,6 +17,7 @@ const planLinks = [
   { name: 'How It Works', href: '/guides/how-to-rent-a-castle/' },
   { name: 'Partners', href: '/partners' },
   { name: 'FAQ', href: '/faq/' },
+  { name: 'Share Your Stay', href: '/share-your-stay/' },
 ];
 
 const usefulLinks = [
@@ -42,6 +45,7 @@ const usefulLinks = [
         <p class="footer-about">
           Discover and rent stunning castles across the United Kingdom. From the misty Scottish Highlands to the rolling English countryside, we connect you with Britain's most extraordinary castle stays.
         </p>
+        <NewsletterSignup variant="compact" />
       </div>
 
       <!-- Explore Column -->
@@ -84,11 +88,21 @@ const usefulLinks = [
       </div>
     </div>
 
+    <!-- Affiliate Disclosure -->
+    <div class="footer-disclosure">
+      <p>RentACastle contains affiliate links. We may earn a commission from qualifying bookings at no additional cost to you.</p>
+    </div>
+
     <!-- Footer Bottom -->
     <div class="footer-bottom">
       <p class="footer-copyright">
         &copy; {currentYear} RentACastle. All rights reserved.
       </p>
+      <div class="footer-legal-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <span class="footer-legal-sep">|</span>
+        <a href="/terms/">Terms of Service</a>
+      </div>
       <p class="footer-heritage">Proudly showcasing Britain's heritage</p>
     </div>
   </div>
@@ -224,6 +238,19 @@ const usefulLinks = [
   /* ========================================
      Footer Bottom
      ======================================== */
+  .footer-disclosure {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: var(--space-md) 0;
+  }
+
+  .footer-disclosure p {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.3);
+    margin: 0;
+    text-align: center;
+    font-style: italic;
+  }
+
   .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: var(--space-xl);
@@ -232,6 +259,28 @@ const usefulLinks = [
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-md);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-legal-links a {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-legal-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-legal-sep {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: var(--text-xs);
   }
 
   .footer-copyright {

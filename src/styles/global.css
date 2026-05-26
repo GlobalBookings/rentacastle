@@ -19,7 +19,7 @@
   --color-bg: #faf9f7;
   --color-bg-alt: #f3f0eb;
   --color-text: #1a1a1a;
-  --color-text-light: #6b6b6b;
+  --color-text-light: #595959;
   --color-white: #ffffff;
   --color-dark: #0f0a14;
 
@@ -673,5 +673,19 @@ input, textarea, select {
 
   .page-hero {
     min-height: 300px;
+  }
+}
+
+/* ========================================
+   Reduced Motion — Accessibility
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

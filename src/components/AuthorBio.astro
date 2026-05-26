@@ -1,0 +1,77 @@
+---
+---
+
+<div class="author-bio">
+  <div class="author-bio__avatar">
+    <span class="author-bio__initials">RC</span>
+  </div>
+  <div class="author-bio__content">
+    <p class="author-bio__name">Written by the <strong>RentACastle</strong> Editorial Team</p>
+    <p class="author-bio__desc">Our team of castle enthusiasts and travel writers research every property and destination to bring you the most comprehensive guide to castle stays across the United Kingdom.</p>
+    <a href="/faq/" class="author-bio__link">Learn more about us</a>
+  </div>
+</div>
+
+<style>
+  .author-bio {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    margin: 2.5rem 0;
+    background: var(--color-bg-alt, #f3f0eb);
+    border-radius: var(--radius-md, 8px);
+    border-left: 3px solid var(--color-accent, #c4a265);
+  }
+
+  .author-bio__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-primary, #1a1423);
+    border: 2px solid var(--color-accent, #c4a265);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .author-bio__initials {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-accent, #c4a265);
+  }
+
+  .author-bio__name {
+    font-size: var(--text-base);
+    color: var(--color-primary, #1a1423);
+    margin-bottom: 0.35rem;
+  }
+
+  .author-bio__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-light, #6b6b6b);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .author-bio__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent, #c4a265);
+    text-decoration: none;
+  }
+
+  .author-bio__link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .author-bio {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

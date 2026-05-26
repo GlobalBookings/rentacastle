@@ -1,0 +1,16 @@
+{
+  "name": "RentACastle",
+  "short_name": "RentACastle",
+  "description": "Britain's largest castle rental directory. Discover stunning castles to rent across the United Kingdom.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#1a1423",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

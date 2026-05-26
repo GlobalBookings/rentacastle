@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Terms of Service';
+const description = 'Terms of service for RentACastle. Please read these terms carefully before using our website.';
+const breadcrumbItems = [{ label: 'Terms of Service' }];
+const lastUpdated = '26 May 2026';
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="legal-page">
+    <div class="container container--narrow">
+      <h1>Terms of Service</h1>
+      <p class="legal-updated">Last updated: {lastUpdated}</p>
+
+      <div class="legal-content">
+        <h2>1. About RentACastle</h2>
+        <p>RentACastle (<a href="https://rentacastle.uk">rentacastle.uk</a>) is a directory and information service that helps visitors discover castle accommodation across the United Kingdom. We do not own, manage, or operate any of the castles listed on our site. All bookings are made directly with the castle owner, manager, or through third-party booking platforms.</p>
+
+        <h2>2. Affiliate Disclosure</h2>
+        <p>RentACastle participates in affiliate programmes. This means that when you click certain links on our site and make a booking or purchase, we may earn a commission at no additional cost to you. This includes links to booking platforms such as Airbnb, Sykes Cottages, and other travel services.</p>
+        <p>Our editorial content, castle recommendations, and reviews are independent and not influenced by affiliate relationships. We only recommend properties and services we believe offer genuine value.</p>
+
+        <h2>3. Content Accuracy</h2>
+        <p>We make every effort to ensure the information on RentACastle is accurate and up to date. However:</p>
+        <ul>
+          <li>Castle availability, pricing, and amenities may change without notice</li>
+          <li>Images may not reflect the current state of a property</li>
+          <li>We rely on information provided by castle owners and booking platforms</li>
+          <li>You should always verify details directly with the property before booking</li>
+        </ul>
+        <p>RentACastle is not liable for any inaccuracies, errors, or omissions in the content displayed on this site.</p>
+
+        <h2>4. Bookings & Third Parties</h2>
+        <p>All bookings are made through third-party platforms or directly with castle owners. RentACastle is not a party to any booking contract and has no control over:</p>
+        <ul>
+          <li>Pricing, availability, or booking conditions</li>
+          <li>Cancellation and refund policies</li>
+          <li>The quality or condition of any property</li>
+          <li>The conduct of property owners or managers</li>
+        </ul>
+        <p>Any disputes regarding bookings should be resolved directly with the relevant booking platform or property owner.</p>
+
+        <h2>5. User Conduct</h2>
+        <p>When using RentACastle, you agree not to:</p>
+        <ul>
+          <li>Use the site for any unlawful purpose</li>
+          <li>Submit false, misleading, or defamatory content</li>
+          <li>Attempt to scrape, copy, or reproduce our content without permission</li>
+          <li>Interfere with the site's operation or security</li>
+        </ul>
+
+        <h2>6. User-Generated Content</h2>
+        <p>If you submit a guest review or other content through our forms, you grant RentACastle a non-exclusive, royalty-free licence to use, display, and publish that content on our website. You retain ownership of your content and may request its removal at any time.</p>
+
+        <h2>7. Intellectual Property</h2>
+        <p>All original content on RentACastle — including text, design, graphics, and code — is the property of RentACastle and is protected by copyright law. Castle images remain the property of their respective owners or photographers.</p>
+
+        <h2>8. Limitation of Liability</h2>
+        <p>RentACastle is provided "as is" without warranties of any kind. To the fullest extent permitted by law, we shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of this website or reliance on its content.</p>
+
+        <h2>9. Governing Law</h2>
+        <p>These terms are governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+
+        <h2>10. Changes to These Terms</h2>
+        <p>We may update these terms from time to time. Continued use of the site after changes constitutes acceptance of the updated terms.</p>
+
+        <h2>11. Contact</h2>
+        <p>For questions about these terms, please contact us at <strong>hello@rentacastle.uk</strong>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+  }
+
+  .legal-page h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .legal-updated {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 2px solid var(--color-accent);
+    display: inline-block;
+  }
+
+  .legal-content h2 {
+    font-size: var(--text-2xl);
+    margin: var(--space-3xl) 0 var(--space-md);
+  }
+
+  .legal-content h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-content p {
+    color: var(--color-text);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+
+  .legal-content ul {
+    margin: var(--space-sm) 0 var(--space-lg) var(--space-xl);
+    list-style: disc;
+  }
+
+  .legal-content ul li {
+    margin-bottom: var(--space-sm);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .legal-content a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .legal-page {
+      padding: var(--space-2xl) 0 var(--space-3xl);
+    }
+  }
+</style>

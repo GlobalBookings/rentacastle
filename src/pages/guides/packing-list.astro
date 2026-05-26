@@ -12,6 +12,18 @@ const breadcrumbItems = [
 ---
 
 <BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Castle Stay Packing List',
+    description: 'Essential packing list for a castle stay in the UK. What to bring for comfort, warmth, and fun in a historic British castle.',
+    step: [
+      { '@type': 'HowToStep', name: 'Pack Clothing Essentials', text: 'Bring warm layers, waterproof jacket, walking boots, smart casual outfit, warm socks and slippers.' },
+      { '@type': 'HowToStep', name: 'Pack Toiletries & Comfort Items', text: 'Bring your own toiletries, a hot water bottle, and comfort items for draughty castle rooms.' },
+      { '@type': 'HowToStep', name: 'Bring Entertainment', text: 'Pack board games, books, playing cards, and outdoor activity gear.' },
+      { '@type': 'HowToStep', name: 'Prepare Practical Items', text: 'Bring a torch, phone charger, cash for local pubs, and any dietary essentials.' },
+    ],
+  })} />
   <!-- Hero Section -->
   <section class="guide-hero">
     <img

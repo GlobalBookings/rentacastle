@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { castles, regions } from '../data/castles';
 import { blogPosts } from '../data/blogPosts';
 
@@ -247,6 +248,9 @@ const regionDescriptions: Record<string, string> = {
       </div>
     </section>
   )}
+
+  <!-- Newsletter Signup -->
+  <NewsletterSignup variant="full" />
 
   <!-- Bottom CTA: Full-bleed Cinematic -->
   <section class="bottom-cta">

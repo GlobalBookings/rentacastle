@@ -7,6 +7,23 @@ const filtered = castles.filter(c => c.weddingSuitable);
 ---
 
 <BaseLayout title="Wedding Castle Venues | RentACastle" description="Discover the finest castle wedding venues across the United Kingdom. Grand halls, manicured grounds, and centuries of romance make these castles the ultimate wedding destination.">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Wedding Castle Venues in the UK',
+    description: 'The finest castle wedding venues across the United Kingdom.',
+    numberOfItems: filtered.length,
+    itemListElement: filtered.slice(0, 20).map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristAttraction',
+        name: c.name,
+        description: c.description,
+        url: `https://rentacastle.uk/castles/${c.slug}`,
+      },
+    })),
+  })} />
 
   <!-- Cinematic Hero -->
   <section class="collection-hero">

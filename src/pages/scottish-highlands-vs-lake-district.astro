@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Scottish Highlands vs Lake District: Castle Stays Compared';
+const description = 'Comparing castle stays in the Scottish Highlands and the Lake District. Landscape, costs, atmosphere, and which region is right for your castle holiday.';
+const breadcrumbItems = [{ label: 'Scottish Highlands vs Lake District' }];
+
+const comparisons = [
+  { factor: 'Landscape', highlands: 'Vast, dramatic mountains, lochs, and moorland. Wild and remote.', lakes: 'Intimate valleys, sparkling lakes, and rolling fells. Compact and picturesque.' },
+  { factor: 'Castle Character', highlands: 'Medieval fortresses, baronial estates, clifftop ruins. Raw and imposing.', lakes: 'Stately homes, Victorian country houses, tower houses. Elegant and refined.' },
+  { factor: 'Average Cost per Night', highlands: '£150–£600 for self-catering; £80–£300 per room for castle hotels', lakes: '£180–£500 for self-catering; £120–£350 per room for castle hotels' },
+  { factor: 'Getting There', highlands: 'Inverness Airport or 3–4 hrs drive from Edinburgh/Glasgow', lakes: 'Oxenholme rail station or 1–2 hrs drive from Manchester/M6' },
+  { factor: 'Best For', highlands: 'Adventure, seclusion, dramatic photography, whisky tours', lakes: 'Walking holidays, couples, accessibility, literary heritage (Wordsworth, Beatrix Potter)' },
+  { factor: 'Dining Scene', highlands: 'Exceptional seafood, game, whisky distillery tours; restaurants are spread out', lakes: 'Multiple Michelin-starred restaurants, cosy gastropubs, farm-to-table dining' },
+  { factor: 'Weather', highlands: 'Changeable; colder and wetter on average, but spectacular when clear', lakes: 'Milder but still rainy; more sheltered valleys' },
+  { factor: 'Activities', highlands: 'Munro bagging, kayaking, stalking, stargazing, Northern Lights (winter)', lakes: 'Fell walking, lake cruises, cycling, literary trails, water sports' },
+  { factor: 'Crowd Levels', highlands: 'Generally quieter, especially off the main tourist routes', lakes: 'Busier, particularly in summer and around Windermere/Ambleside' },
+  { factor: 'Wedding Suitability', highlands: 'Dramatic backdrops, exclusive-use estates, elopement-friendly', lakes: 'Established wedding venues, easier logistics for English guests' },
+];
+
+const faqs = [
+  { q: 'Can I visit both the Scottish Highlands and the Lake District in one trip?', a: 'Yes, but it is a significant drive (around 4–5 hours from central Highlands to central Lake District). A better option is to combine the Lake District with the Scottish Borders, or the Highlands with Edinburgh. If you have 10+ days, a road trip covering both is very rewarding.' },
+  { q: 'Which region has better castle availability?', a: 'Scotland has far more castles overall — the Scottish Highlands alone has more rentable castles than the entire Lake District. However, the Lake District has excellent country house estates that offer a castle-like experience.' },
+  { q: 'Which is better for a winter castle stay?', a: 'Both are magical in winter. The Highlands offer a wilder, snowier experience with the chance of Northern Lights. The Lake District is more accessible and its cosy villages are charming in winter. Both regions have castles with roaring log fires.' },
+];
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map(f => ({
+    '@type': 'Question',
+    'name': f.q,
+    'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
+  })),
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={schema} />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="comparison-page">
+    <div class="container container--narrow">
+      <div class="comparison-header">
+        <span class="comparison-badge">Region Comparison</span>
+        <h1>Scottish Highlands vs Lake District</h1>
+        <p>Two of Britain's most beloved castle regions, but very different experiences. Here's how they compare for your next castle stay.</p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th class="region-a-col">Scottish Highlands</th>
+              <th class="region-b-col">Lake District</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisons.map(row => (
+              <tr>
+                <td class="factor-cell"><strong>{row.factor}</strong></td>
+                <td>{row.highlands}</td>
+                <td>{row.lakes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="comparison-verdict">
+        <h2>Our Verdict</h2>
+        <p><strong>Choose the Scottish Highlands if</strong> you want raw drama, vast landscapes, and the feeling of having an entire castle estate to yourself. The Highlands are unmatched for adventure, seclusion, and that quintessential castle-on-a-loch experience.</p>
+        <p><strong>Choose the Lake District if</strong> you prefer accessibility, a thriving dining scene, and a gentler landscape. The Lakes are ideal for shorter breaks, walking holidays, and couples who want a mix of castle luxury and village charm.</p>
+        <div class="verdict-cta">
+          <a href="/regions/scottish-highlands/" class="btn btn-gold">Scottish Highlands Castles</a>
+          <a href="/regions/lake-district/" class="btn btn-outline-dark">Lake District Castles</a>
+        </div>
+      </div>
+
+      <div class="comparison-faq">
+        <h2>Frequently Asked Questions</h2>
+        {faqs.map(faq => (
+          <details class="faq-item">
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .comparison-page { padding: var(--space-3xl) 0 var(--space-4xl); }
+  .comparison-header { text-align: center; margin-bottom: var(--space-3xl); }
+  .comparison-badge { display: inline-block; padding: 0.35rem 1rem; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-accent); border: 1px solid var(--color-accent); border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+  .comparison-header h1 { font-size: var(--text-4xl); margin-bottom: var(--space-md); }
+  .comparison-header p { font-size: var(--text-lg); color: var(--color-text-light); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .comparison-table-wrap { overflow-x: auto; margin-bottom: var(--space-3xl); }
+  .comparison-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .comparison-table th, .comparison-table td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--color-bg-alt); vertical-align: top; }
+  .comparison-table th { font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; background: var(--color-bg-alt); color: var(--color-primary); }
+  .region-a-col { color: var(--color-accent) !important; }
+  .factor-cell { white-space: nowrap; color: var(--color-primary); }
+  .comparison-table tbody tr:hover { background: var(--color-bg-alt); }
+  .comparison-verdict { background: var(--color-bg-alt); padding: var(--space-3xl); border-radius: var(--radius-md); margin-bottom: var(--space-3xl); border-left: 3px solid var(--color-accent); }
+  .comparison-verdict h2 { font-size: var(--text-2xl); margin-bottom: var(--space-lg); }
+  .comparison-verdict p { line-height: 1.8; margin-bottom: var(--space-md); }
+  .verdict-cta { display: flex; gap: 1rem; margin-top: var(--space-xl); flex-wrap: wrap; }
+  .btn-gold { padding: 0.85rem 1.75rem; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background: var(--color-accent); color: var(--color-primary); border: 2px solid var(--color-accent); text-decoration: none; transition: all var(--transition-base); }
+  .btn-gold:hover { background: var(--color-accent-light); border-color: var(--color-accent-light); color: var(--color-primary); }
+  .btn-outline-dark { padding: 0.85rem 1.75rem; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); text-decoration: none; transition: all var(--transition-base); }
+  .btn-outline-dark:hover { background: var(--color-primary); color: var(--color-white); }
+  .comparison-faq h2 { font-size: var(--text-2xl); margin-bottom: var(--space-xl); }
+  .faq-item { border-bottom: 1px solid var(--color-bg-alt); padding: var(--space-lg) 0; }
+  .faq-item summary { font-weight: 600; cursor: pointer; color: var(--color-primary); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .faq-item summary::after { content: '+'; font-size: var(--text-xl); color: var(--color-accent); }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p { margin-top: var(--space-md); color: var(--color-text-light); line-height: 1.8; }
+  @media (max-width: 768px) { .comparison-verdict { padding: var(--space-xl); } .verdict-cta { flex-direction: column; } .verdict-cta a { text-align: center; } }
+</style>

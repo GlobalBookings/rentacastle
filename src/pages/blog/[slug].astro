@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBio from '../../components/AuthorBio.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { blogPosts } from '../../data/blogPosts';
 import type { BlogPost } from '../../data/blogPosts';
 
@@ -139,6 +141,9 @@ const articleSchema = JSON.stringify({
             extraordinary stay today.
           </p>
         </div>
+
+        <AuthorBio />
+        <NewsletterSignup variant="card" />
 
         <!-- CTA -->
         <div class="article-cta">

@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found';
+const description = 'The page you are looking for could not be found. Browse our castle collection or return to the homepage.';
+
+const popularLinks = [
+  { name: 'Browse All Castles', href: '/castles/' },
+  { name: 'Scottish Highlands', href: '/regions/scottish-highlands/' },
+  { name: 'Wedding Castles', href: '/castle-types/wedding-castles/' },
+  { name: 'Luxury Castles', href: '/castle-types/luxury-castles/' },
+  { name: 'How to Rent a Castle', href: '/guides/how-to-rent-a-castle/' },
+  { name: 'Blog', href: '/blog/' },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="not-found">
+    <div class="not-found-bg">
+      <img
+        src="https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?w=1400&q=80"
+        alt="Misty castle landscape"
+        width="1400"
+        height="800"
+      />
+    </div>
+    <div class="not-found-overlay"></div>
+    <div class="not-found-content">
+      <span class="not-found-eyebrow">Lost in the Castle?</span>
+      <div class="not-found-gold-line"></div>
+      <h1>404</h1>
+      <p class="not-found-subtitle">This chamber appears to be empty</p>
+      <p class="not-found-text">The page you're looking for may have been moved, renamed, or doesn't exist. But there are plenty of castles still waiting to be discovered.</p>
+      <div class="not-found-links">
+        <h2>Popular Destinations</h2>
+        <ul>
+          {popularLinks.map(link => (
+            <li><a href={link.href}>{link.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="not-found-buttons">
+        <a href="/" class="btn btn-gold">Return Home</a>
+        <a href="/castles/" class="btn btn-ghost">Browse Castles</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .not-found-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .not-found-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .not-found-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 10, 20, 0.7) 0%, rgba(15, 10, 20, 0.85) 100%);
+  }
+
+  .not-found-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    padding: 0 1.5rem;
+  }
+
+  .not-found-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .not-found-gold-line {
+    width: 50px;
+    height: 1px;
+    background: var(--color-accent);
+    margin: 0 auto 2rem;
+  }
+
+  .not-found h1 {
+    font-size: 8rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found-subtitle {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+  }
+
+  .not-found-text {
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .not-found-links {
+    margin-bottom: 2.5rem;
+  }
+
+  .not-found-links h2 {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+  }
+
+  .not-found-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .not-found-links a {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-sm);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .not-found-links a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .not-found-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    padding: 0.9rem 2rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: all var(--transition-base);
+  }
+
+  .btn-gold:hover {
+    background-color: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    color: var(--color-primary);
+  }
+
+  .btn-ghost {
+    padding: 0.9rem 2rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: all var(--transition-base);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-white);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 768px) {
+    .not-found h1 {
+      font-size: 5rem;
+    }
+  }
+</style>
